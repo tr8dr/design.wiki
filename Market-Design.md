@@ -5,7 +5,7 @@ This document describes the design of a market interface as first implemented at
    - self-organizing data
 2. **Efficient implementation of scenarios and perturbations**
    - no need to copy supporting data
-3. **Simplicity**
+3. **KISS: Keep it Simple**
    - should be easy to implement new market objects
    - should be easy to interact with as an API
 4. **Lazy Evaluation**
@@ -18,4 +18,23 @@ This document describes the design of a market interface as first implemented at
    - on the fly and cached rolling time series and indicators
 
 # High Level Architecture
-The "market" is just a cache of uniquely named self-organizing objects.  By self-organizing mean that objects are posited into the cache but are not explicitly linked to other objects, this is much more efficient in terms of both computation and programmatic overhead.  A dependency graph is  
+An instance "market" is just a cache of uniquely named self-organizing objects.  By self-organizing mean that objects are posited into the cache but are not explicitly linked to other objects, this is much more efficient in terms of both computation and programmatic overhead.  A dependency graph is determined on the fly, with lazy evaluation, just partially rendered for market data that is requested.  
+
+The dependency mechanism and update functionality is implemented in the base class for market objects, such that implementations need only provide:
+
+```{Kotlin}
+class MktSwapCurve: MktObject {
+
+    // list of immediate dependencies
+    override val dependencies =
+        get() = ...
+
+    // refresh object given change in dependencies (called by market infrastructure)
+    override fun refresh() 
+    { 
+        ... 
+    }
+}
+```
+
+where each market object indicates the IDs of its immediate dependencies.
