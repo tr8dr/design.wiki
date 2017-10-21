@@ -8,6 +8,7 @@ This document describes the design of a market interface as first implemented at
 3. **KISS: Keep it Simple**
    - should be easy to implement new market objects
    - should be easy to interact with as an API
+   - no complex middleware or 3rd party libraries that may obscure behavior or introduce sources of complexity or failure later
 4. **Lazy Evaluation**
    - avoid excess work and book keeping
 5. **Lazy Definition of Hierarchies**
@@ -19,6 +20,10 @@ This document describes the design of a market interface as first implemented at
 
 # High Level Architecture
 An instance of a "market" is just a cache of uniquely named self-organizing objects.  By self-organizing mean that objects are posited into the cache but are not explicitly linked to other objects, this is much more efficient in terms of both computation and programmatic overhead.  A dependency graph is determined on the fly, with lazy evaluation, just partially rendered for market data that is requested.  
+
+Scenarios are expressed as derived markets, with virtual market data (objects) linking back to a parent or chain of parent markets, with the exception of data that needs to be perturbed in the scenario.  A scenario has just the objects it needs to differentiate from the base locally.  Access to all other market data (objects) creates linkage back to the parent market on-the-fly in a lazy manner.  The smallest possible scenario then involves just the creation of a virtual market with 1 distinct object, but with the virtual linkage back to the parent for thousands of other objects.
+
+Below will walk through elements of how this comes together in linear fashion, so bear with me.
 
 ## Dependencies
 The dependency mechanism and update functionality is implemented in the base class for market objects, such that implementations need only provide:
@@ -49,7 +54,9 @@ Each object has a unique ID, rendered as a string and with a corresponding guid.
 - FX:EUR:USD:SPOT:EBS
 - FUT:DEPOSIT:USD:LIBOR:MAR18:*
 
-(note that the last element is the source of the quote, where sometime we want to differentiate a quote from one source versus another.  "*" indicates the most liquid source and is used most often.).  Each type of ID is associated with a class which can both create and parse an ID, providing more information to the consumer. Here is an example of the ID class for FX spot / forwards:
+(note that the last element is the source of the quote, where sometime we want to differentiate a quote from one source versus another.  "*" indicates the most liquid source and is used most often.).  
+
+Each type of ID is associated with a class which can both create and parse an ID, providing more information to the consumer. Here is an example of the ID class for FX spot / forwards:
 
 ```Kotlin
 class MktFXId (id: String) : MktId {
@@ -68,3 +75,6 @@ class MktFXId (id: String) : MktId {
     override fun toString(): String = ...
 }
 ```
+
+## Use of IDs and Dependencies throughout
+In the context of 
