@@ -33,7 +33,7 @@ class MktSwapCurve: MktObject {
     ...
 
     // list of immediate dependencies
-    override val dependencies : MktIdSet =
+    override val dependencies : MktIdList =
         get() = ...
 
     // refresh object given change in dependencies (called by market infrastructure)
@@ -76,5 +76,12 @@ class MktFXId (id: String) : MktId {
 }
 ```
 
-## Use of IDs and Dependencies throughout
-In the context of 
+## Use of IDs and Dependencies Elsewhere
+Completing the circle with respect to dependencies and IDs, the design would suggest the following:
+
+1. Each Trade indicates a list of dependencies (MktIdList)
+  - this allows one to determine both what market data is required for a trade or portfolio as well as what risks / scenarios are relevant
+  - also can be used to determine which trades to recompute based on view that certain data has changed
+2. Each trade reaches out to an ```IMarket``` to retrieve either raw data or derivative data, using market IDs
+(curves, vol surfaces, etc)
+  - each trade implements a ```Price (mkt: IMarket)```.  The IMarket provides both fundamental access to the market as well as convenience functions for fundamental pricing. 
