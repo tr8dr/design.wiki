@@ -122,6 +122,6 @@ The market IDs should also be a means to identify instrument definitions.  For e
 </irswap>
 ```
 ## Market & Data
-Market IDs should have a 1:1 with a 64bit guid that can be used to more compactly store historical data.  Even with a denormalized form, probably still useful to have a table (likely the instrument definitions table) containing a mapping between market ID in string form and GUID.
+Market IDs should have a 1:1 with a unique 64bit guid that can be used to more compactly store historical data.  Even with a denormalized form, probably still useful to have a table (likely the instrument definitions table) containing a mapping between market ID in string form and GUID.
 
 Massive time series tables would then just use the GUID in identifying the instrument.
