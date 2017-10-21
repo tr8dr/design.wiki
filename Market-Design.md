@@ -10,9 +10,9 @@ This document describes the design of a market interface as first implemented at
    - should be easy to interact with as an API
    - no complex middleware or 3rd party libraries that may obscure behavior or introduce sources of complexity or failure later
 4. **Lazy Evaluation**
-   - avoid excess work and book keeping
+   - avoid unnecessary work and book keeping
 5. **Lazy Definition of Hierarchies**
-   - avoid explicit knowledge of computation graphs
+   - avoid explicit knowledge of computation graphs in implementation
 6. **Scalable to high-frequency data**
    - want to be able to use for intra-day data with negligible penalty
    - machinery to handle event-based, incoming real-time data
