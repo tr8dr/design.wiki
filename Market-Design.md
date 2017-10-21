@@ -18,7 +18,7 @@ This document describes the design of a market interface as first implemented at
    - machinery to handle event-based, incoming real-time data
    - on the fly and cached rolling time series and indicators
 
-# High Level Architecture
+# Architectural Overview
 An instance of a "market" is just a cache of uniquely named
 self-organizing objects.  By self-organizing mean that objects are
 posited into the cache but are not explicitly linked to other objects,
@@ -41,6 +41,12 @@ parent for thousands of other objects.
 
 [[/images/mkt/scenario-arch.png]]
 
+The market has highly efficient data structures related to realtime collection and sampling of timeseries.  Some strategies or indicators may require some number of samples of historical data, whether by second, minute, day, etc, all of which may originate from a non-uniform event source (i.e. market ticks occur on non-uniform intervals). 
+
+In addition components of a trading system may wish to subscribe to uniform events (as opposed to non-uniform market ticks), hence the market interface allows a variety of ways to subscribe or access events or time series data.
+
+
+# Architecture, More Granularly
 Below will walk through elements of how this comes together in linear fashion, so bear with me.
 
 ## Dependencies
@@ -64,7 +70,9 @@ class MktSwapCurve: MktObject {
 }
 ```
 
-A given curve object, for example, has immediate dependencies (for example short term forwards, futures, swaps), where the short-term forwards could be, in turn, implied by forwards in the FX market.  In this case the curve dependency graph would be 3 deep, but only the IDs of the immediate next level in the dependency graph would be indicated.
+A given curve object, for example, has immediate dependencie: short term forwards (OIS or otherwise), futures, swaps, and configuration.  The short-term forwards could, in turn, be implied by FX forwards in the FX market.  In this case the curve dependency graph would be 4 deep, but only the IDs of the immediate next level in the dependency graph would be indicated.  The linkage for a curve defined this way would be:
+
+- IR curve -> implied forward rate -> { forward fx, foreign ccy IR curve } -> foreign ccy IR curve dependencies 
 
 Each object has a unique ID, rendered as a string and with a corresponding guid. Here are some IDs:
 
