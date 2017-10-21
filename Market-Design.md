@@ -31,8 +31,7 @@ class MktSwapCurve: MktObject {
         get() = ...
 
     // refresh object given change in dependencies (called by market infrastructure)
-    override fun refresh() 
-    { 
+    override fun refresh() { 
         ... 
     }
 
@@ -41,4 +40,5 @@ class MktSwapCurve: MktObject {
 }
 ```
 
-where each market object indicates the IDs of its immediate dependencies.
+A given curve object, for example, has immediate dependencies (for example short term forwards, futures, swaps), where the short-term forwards could be, in turn, implied by forwards in the FX market.  In this case the curve dependency graph would be 3 deep, but only the IDs of the immediate next level in the dependency graph would be indicated.
+
