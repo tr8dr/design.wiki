@@ -18,16 +18,17 @@ This document describes the design of a market interface as first implemented at
    - on the fly and cached rolling time series and indicators
 
 # High Level Architecture
-An instance "market" is just a cache of uniquely named self-organizing objects.  By self-organizing mean that objects are posited into the cache but are not explicitly linked to other objects, this is much more efficient in terms of both computation and programmatic overhead.  A dependency graph is determined on the fly, with lazy evaluation, just partially rendered for market data that is requested.  
+An instance of a "market" is just a cache of uniquely named self-organizing objects.  By self-organizing mean that objects are posited into the cache but are not explicitly linked to other objects, this is much more efficient in terms of both computation and programmatic overhead.  A dependency graph is determined on the fly, with lazy evaluation, just partially rendered for market data that is requested.  
 
+## Dependencies
 The dependency mechanism and update functionality is implemented in the base class for market objects, such that implementations need only provide:
 
-```{Kotlin}
+```Kotlin
 class MktSwapCurve: MktObject {
     ...
 
     // list of immediate dependencies
-    override val dependencies =
+    override val dependencies : MktIdSet =
         get() = ...
 
     // refresh object given change in dependencies (called by market infrastructure)
@@ -42,3 +43,13 @@ class MktSwapCurve: MktObject {
 
 A given curve object, for example, has immediate dependencies (for example short term forwards, futures, swaps), where the short-term forwards could be, in turn, implied by forwards in the FX market.  In this case the curve dependency graph would be 3 deep, but only the IDs of the immediate next level in the dependency graph would be indicated.
 
+Each object has a unique ID, rendered as a string and with a corresponding guid. Here are some IDs:
+
+- FX:EUR:USD:SPOT:*
+- FX:EUR:USD:SPOT:EBS
+- FUT:DEPOSIT:USD:LIBOR:MAR18:*
+
+(note that the last element is the source of the quote, where sometime we want to differentiate a quote from one source versus another.  "*" indicates the most liquid source and is used most often.).  Each type of ID is associated with a class which can both create and parse an ID, providing more information to the consumer. Here is an example of the ID class for FX spot / forwards:
+
+```Kotlin
+```
