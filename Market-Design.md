@@ -18,7 +18,7 @@ This document describes the design of a market interface as first implemented at
    - machinery to handle event-based, incoming real-time data
    - on the fly and cached rolling time series and indicators
 
-The design was at the time a new approach relative what was prevalent the time, which tended to implement basic scenario analysis by perturbing the market and then resetting the market back to the original state OR worse, making a copy of the market.   Even today many commercial products (such as Calypso and Summit) still have a fairly basic model.
+The design was at the time a new approach relative what was prevalent the time, which tended to implement basic scenario analysis by perturbing the market and then resetting the market back to the original state OR worse, making a copy of the market.   Even today many commercial products (such as Calypso and Summit) still have a fairly basic model, which limit what they can do efficiently and makes the coding burden much more difficult.
 
 # Architectural Overview
 An instance of a "market" is just a cache of uniquely named
