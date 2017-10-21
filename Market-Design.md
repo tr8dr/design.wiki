@@ -76,7 +76,7 @@ class MktFXId (id: String) : MktId {
 }
 ```
 
-## Use of IDs and Dependencies Elsewhere
+## Market & Trades
 Completing the circle with respect to dependencies and IDs, the design would suggest the following:
 
 1. Each Trade indicates a list of dependencies (MktIdList)
