@@ -39,4 +39,4 @@ This is actually not all that hard given that there are many JVM languages that 
 
 The later two can be left for a more advanced stage in design.
 
-### Example
+### Example 1 (Curve Steepener)
