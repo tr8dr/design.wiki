@@ -19,7 +19,7 @@ This document describes the design of a market interface as first implemented at
    - on the fly and cached rolling time series and indicators
 
 # High Level Architecture
-An instance of a "market" is just a cache of uniquely named self-organizing objects.  By self-organizing mean that objects are posited into the cache but are not explicitly linked to other objects, this is much more efficient in terms of both computation, coding overhead, and easier to prove correct.  A dependency graph is determined on the fly, with lazy evaluation, just partially rendered for market data that is requested.  
+An instance of a "market" is just a cache of uniquely named self-organizing objects.  By self-organizing mean that objects are posited into the cache but are not explicitly linked to other objects, this is much more efficient in terms of both computation, coding overhead, and easier to prove correct.  A dependency graph is determined on the fly, with lazy evaluation, where the dependency tree is just partially rendered for market data that is requested.  
 
 Scenarios are expressed as derived markets, with virtual market data (objects) linking back to a parent or chain of parent markets, with the exception of data that needs to be perturbed in the scenario.  A scenario has just the objects it needs to differentiate from the base locally.  Access to all other market data (objects) creates linkage back to the parent market on-the-fly in a lazy manner.  The smallest possible scenario then involves just the creation of a virtual market with 1 distinct object, but with the virtual linkage back to the parent for thousands of other objects.
 
