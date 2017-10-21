@@ -77,9 +77,47 @@ class MktFXId (id: String) : MktId {
 ```
 
 ## Market & Trades
-Completing the circle with respect to dependencies and IDs, the design would suggest the following:
+Below is an outline as to how this design interacts with trades:
 
 1. Each Trade indicates a list of dependencies (MktIdList)
    - this allows one to determine both what market data is required for a trade or portfolio as well as what risks / scenarios are relevant
    - also can be used to determine which trades to recompute based on view that certain data has changed
 2. Each trade type implements ```Price (mkt: IMarket)```, reaching out to an ```IMarket``` to retrieve either raw data, derivative data, or calling fundamental pricing functions for curves, surfaces, etc.
+
+## Market & Instruments & Data
+The market IDs should also be a means to identify instrument definitions.  For example, will want to be able lookup how the SWAP:USD:LIBOR:1Y:3M:* is defined for curve building.  An instrument map should provide the attributes.  In this case, perhaps:
+
+```XML
+<irswap ref='USD:LIBOR:*:6M:*:*'>
+    <spotdays>2</spotdays>
+
+    <fixedleg>
+        <freq>6M</freq>
+        <daycount>30U/360</daycount>
+        <calendar>LON:NYC</calendar>
+        <roll>MF</roll>
+        <endend>true</endend>
+    </fixedleg>
+
+    <floatleg>
+        <freq>3M</freq>
+        <daycount>ACT/360</daycount>
+        <calendar>LON:NYC</calendar>
+        <roll>MF</roll>
+        <endend>true</endend>
+        <reset>
+            <dateoffset>
+                <calendar>LON</calendar>
+                <offset>-2</offset>
+                <type>BIZ</type>
+            </dateoffset>
+        </reset>
+        <asset>USD:LIBOR:3M:*:CME</asset>
+    </floatleg>
+
+    <tradingday range='[08:00,21:00]' cal='LNY' zone='UTC'/>
+    <pricefmt>0.000000</pricefmt>
+    <tick>0.0001</tick>
+    <commission>0.0</commission>
+</irswap>
+```
