@@ -65,6 +65,11 @@ class MktSwapCurve: MktObject {
         ... 
     }
 
+    // data specific update
+    fun update (...) {
+        ...
+    }
+
     // specific curve access and pricing functions
     ...
 }
@@ -153,3 +158,24 @@ The market IDs should also be a means to identify instrument definitions.  For e
 Market IDs should have a 1:1 with a unique 64bit guid that can be used to more compactly store historical data.  Even with a denormalized form, probably still useful to have a table (likely the instrument definitions table) containing a mapping between market ID in string form and GUID.
 
 Massive time series tables would then just use the GUID as the identifying key in each row.
+
+## MktObject
+The super-class for each market object (MktObject) handles the dependency mechanism and keep track of:
+
+1. object version
+   - each time the market object is updated, the version # increments, causing upstream objects to become dirty
+   - one can make the upstream invalidation either eager (which is cheaper on reads) or lazy which optimizes for writes or a hybrid where an overall market version is kept, avoiding dependency checks if market untouched
+2. linkage to resolved dependencies
+   - can either go through the market interface, allowing a central place for aliasing, with one level of indirection or direct linkage, but then requires invalidation at the object level if the graph changes
+   - indirection through the market interface offers more flexibility, though at a bit of access cost
+3. graph traversal and evaluation
+
+## IMarket and implementation(s)
+IMarket provides:
+
+1. fundamental manipulation functions
+2. aliasing for generic lookup (for example aliasing FX:EUR:USD:* to FX:EUR:USD:EBS)
+3. fundamental read / write functions for market data
+4. pricing functions relevant to market data
+5. pub/sub for live markets
+6. ad-hoc streaming timeseries management
