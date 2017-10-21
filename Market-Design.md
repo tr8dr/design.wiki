@@ -84,7 +84,7 @@ Below is an outline as to how this design interacts with trades:
    - also can be used to determine which trades to recompute based on view that certain data has changed
 2. Each trade type implements ```Price (mkt: IMarket)```, reaching out to an ```IMarket``` to retrieve either raw data, derivative data, or calling fundamental pricing functions for curves, surfaces, etc.
 
-## Market & Instruments & Data
+## Market & Instruments
 The market IDs should also be a means to identify instrument definitions.  For example, will want to be able lookup how the SWAP:USD:LIBOR:1Y:3M:* is defined for curve building.  An instrument map should provide the attributes.  In this case, perhaps (ignore the XML, could just as well be json):
 
 ```XML
@@ -121,3 +121,7 @@ The market IDs should also be a means to identify instrument definitions.  For e
     <commission>0.0</commission>
 </irswap>
 ```
+## Market & Data
+Market IDs should have a 1:1 with a 64bit guid that can be used to more compactly store historical data.  Even with a denormalized form, probably still useful to have a table (likely the instrument definitions table) containing a mapping between market ID in string form and GUID.
+
+Massive time series tables would then just use the GUID in identifying the instrument.
