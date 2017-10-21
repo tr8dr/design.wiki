@@ -70,7 +70,7 @@ class MktSwapCurve: MktObject {
 }
 ```
 
-A given curve object, for example, has immediate dependencie: short term forwards (OIS or otherwise), futures, swaps, and configuration.  The short-term forwards could, in turn, be implied by FX forwards in the FX market.  In this case the curve dependency graph would be 4 deep, but only the IDs of the immediate next level in the dependency graph would be indicated.  The linkage for a curve defined this way would be:
+A given curve object, for example, has immediate dependencie: short term forwards (OIS or otherwise), futures, swaps, and configuration.  The short-term forwards could, in turn, be implied by FX forwards in the FX market.  In this case the curve dependency graph would be 4 deep, but only the IDs of the immediate next level in the dependency graph would be indicated:
 
 - IR curve -> implied forward rate -> { forward fx, foreign ccy IR curve } -> foreign ccy IR curve dependencies 
 
