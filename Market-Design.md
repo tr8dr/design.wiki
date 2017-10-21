@@ -76,6 +76,8 @@ class MktFXId (id: String) : MktId {
 }
 ```
 
+The market ID class is just a constructor / informational class that resolves to a 64 bit guid.  It is convenient to construct dependencies or queries with these classes, though internally will just utilize guids.  A curve needs to indicate its structural dependencies, whereas guids will be meaningless at the point of definition.
+
 ## Market & Trades
 Below is an outline as to how this design interacts with trades:
 
@@ -124,4 +126,4 @@ The market IDs should also be a means to identify instrument definitions.  For e
 ## Market & Data
 Market IDs should have a 1:1 with a unique 64bit guid that can be used to more compactly store historical data.  Even with a denormalized form, probably still useful to have a table (likely the instrument definitions table) containing a mapping between market ID in string form and GUID.
 
-Massive time series tables would then just use the GUID in identifying the instrument.
+Massive time series tables would then just use the GUID as the identifying key in each row.
