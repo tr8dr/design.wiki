@@ -52,4 +52,19 @@ Each object has a unique ID, rendered as a string and with a corresponding guid.
 (note that the last element is the source of the quote, where sometime we want to differentiate a quote from one source versus another.  "*" indicates the most liquid source and is used most often.).  Each type of ID is associated with a class which can both create and parse an ID, providing more information to the consumer. Here is an example of the ID class for FX spot / forwards:
 
 ```Kotlin
+class MktFXId (id: String) : MktId {
+    ...
+
+    // primary currency
+    val pccy: String =
+        get() = ...
+    // quoting currency
+    val qccy: String =
+        get() = ...
+    // tenor of forward (including special case tenor 'SPOT')
+    var tenor: Tenor =
+        get() = ...
+    
+    override fun toString(): String = ...
+}
 ```
