@@ -18,6 +18,8 @@ This document describes the design of a market interface as first implemented at
    - machinery to handle event-based, incoming real-time data
    - on the fly and cached rolling time series and indicators
 
+The design was, at the time, a fairly radical rethink, relative to the approaches at the time, which tended to implement basic scenario analysis by perturbing the market and then resetting the market back to the original state OR worse, making a copy of the market.
+
 # Architectural Overview
 An instance of a "market" is just a cache of uniquely named
 self-organizing objects.  By self-organizing mean that objects are
