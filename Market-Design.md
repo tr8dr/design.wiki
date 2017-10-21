@@ -82,6 +82,4 @@ Completing the circle with respect to dependencies and IDs, the design would sug
 1. Each Trade indicates a list of dependencies (MktIdList)
    - this allows one to determine both what market data is required for a trade or portfolio as well as what risks / scenarios are relevant
    - also can be used to determine which trades to recompute based on view that certain data has changed
-2. Each trade reaches out to an ```IMarket``` to retrieve either raw data or derivative data, using market IDs
-(curves, vol surfaces, etc)
-   - each trade implements a ```Price (mkt: IMarket)```.  The IMarket provides both fundamental access to the market as well as convenience functions for fundamental pricing. 
+2. Each trade type implements ```Price (mkt: IMarket)```, reaching out to an ```IMarket``` to retrieve either raw data, derivative data, or calling fundamental pricing functions for curves, surfaces, etc.
