@@ -24,6 +24,7 @@ The dependency mechanism and update functionality is implemented in the base cla
 
 ```{Kotlin}
 class MktSwapCurve: MktObject {
+    ...
 
     // list of immediate dependencies
     override val dependencies =
@@ -34,6 +35,9 @@ class MktSwapCurve: MktObject {
     { 
         ... 
     }
+
+    // specific curve access and pricing functions
+    ...
 }
 ```
 
