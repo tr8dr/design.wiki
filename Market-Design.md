@@ -1,7 +1,7 @@
 # Introduction
 This document describes the design of a market interface as first implemented at Lehman Brothers and later extended in sojourn at other firms.  The goals of the design are as follows:
 
-1. Easily distributable
+1. **Easily distributable**
    - self-organizing data
 2. Efficient implementation of scenarios and perturbations
    - no need to copy supporting data
@@ -19,4 +19,3 @@ This document describes the design of a market interface as first implemented at
 
 # High Level Architecture
 The "market" is just a cache of uniquely named self-organizing objects.  By self-organizing mean that objects are posited into the cache but are not explicitly linked to other objects, this is much more efficient in terms of both computation and programmatic overhead.  A dependency graph is  
-
