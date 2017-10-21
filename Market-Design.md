@@ -85,7 +85,7 @@ Below is an outline as to how this design interacts with trades:
 2. Each trade type implements ```Price (mkt: IMarket)```, reaching out to an ```IMarket``` to retrieve either raw data, derivative data, or calling fundamental pricing functions for curves, surfaces, etc.
 
 ## Market & Instruments & Data
-The market IDs should also be a means to identify instrument definitions.  For example, will want to be able lookup how the SWAP:USD:LIBOR:1Y:3M:* is defined for curve building.  An instrument map should provide the attributes.  In this case, perhaps:
+The market IDs should also be a means to identify instrument definitions.  For example, will want to be able lookup how the SWAP:USD:LIBOR:1Y:3M:* is defined for curve building.  An instrument map should provide the attributes.  In this case, perhaps (ignore the XML, could just as well be json):
 
 ```XML
 <irswap ref='USD:LIBOR:*:6M:*:*'>
