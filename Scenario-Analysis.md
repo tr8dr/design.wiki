@@ -46,7 +46,7 @@ There are many ways to define a curve modifications, one approach might be to pa
 
 - **tenors**: the tenor in years / year fractions
 - **adjustment**: the adjustment in bps for each corresponding tenor
-- **curveId**: which base curve should be modified (USD:LIBOR, ...)
+- **index**: which curve should be modified (USD:LIBOR, ...)
 
 The vectors defining the curve transform can be sparse, with just a few points, with the intermediate points interpolated.
 
@@ -59,7 +59,8 @@ Prior to running the scenario script, the runtime environment for the scenario c
 A low level version of the code that just modifies the specific curve (ignoring related curves) might look like:
 ```Kotlin
 // get curve object associated with the curve ID
-val curve = market.getIRCurve (curveId, localize = true)
+var mktid = new MktIRCurve (index)
+val curve = market.getIRCurve (mktid, localize = true)
 
 // adjust transform knot points to include t = 0 and duplicate end point to flatten extrapolation
 val xknot = (if (tenors[0] > 0) 
@@ -75,14 +76,22 @@ val yknot = (if (tenors[0] > 0)
 val offsetcurve = new CubicInterp1D (xknot, yknot.map { y -> y * 1e-4 })
 
 // create new curve with adjustments
-val newcurve = curve.transform { tenor, zero -> zero + offsetcurve.f (tenor) }
+val newcurve = curve.transform (
+    { tenor, zero -> zero + offsetcurve.f (tenor) },
+    inlace = false)
 
 // swap out original curve in scenario market with new
 market.setIRCurve (newcurve)
-
+```
+The code above can be simplified by making use of other API functions, and re-expressed as follows:
 ```Kotlin
-val curve = market.getIRCurve (curveId)
-val newcurve = curve.addOffsetCurve (tenors, adjustments, style = ReturnStyle.BPs, interp = Interpolate.Cubic)
+var mktid = new MktIRCurve (index)
+val curve = market.getIRCurve (mktid)
+
+val newcurve = curve.transformWithOffset (
+    tenors, adjustments, style = ReturnStyle.BPs, interp = Interpolate.Cubic)
 
 market.setIRCurve (newcurve)
 ```
+We might want to take this further and determine the impact on treasuries (or vice versa more likely).  However, given that the treasury curve is often expressed as spreads to the swap curve, the above transformation of the USD:LIBOR curve, for example, would propagate automatically to the treasury yield curve.
+
