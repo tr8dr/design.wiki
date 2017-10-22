@@ -15,17 +15,19 @@ Here is an outline of goals:
      * "enum" selectors
 
 # Achieving Flexibility
-In order to achieve flexibility we need to allow both our users and internal developers to define scenarios as:
+In order to provide flexibility we allow our clients to use a scripting language to define new scenarios where one of the existing parameterized scenarios would be insufficient.  Alternatively, we can provide them with new scenario code as per support or consulting. 
 
-1. Scenario basics
-   - name
-   - category where it fits into the ontology
-2. list of variables used to configure the scenario
+Defining a new scenario involves:
+
+1. Create empty template
+   - scenario name
+   - scenario category
+2. Create list of variables used to configure the scenario
    - variable name
    - variable type: enum, scalar, vector, matrix
-   - variable bounds
+   - variable bounds or other constraints
    - variable default value
-2. code expressing how a the "market" will be modified
+2. Code expressing how a the "market" will be modified, based on visible variables
    - we'll start with either a JVM supported scripting language
    - many in finance use R, so will eventually want to support this
 
@@ -39,4 +41,43 @@ This is actually not all that hard given that there are many JVM languages that 
 
 The later two can be left for a more advanced stage in design.
 
-### Example 1 (Curve Steepener)
+### Example 1 (Curve Steepener / Flattener)
+There are many ways to define a curve modifications, one approach might be to parameterize with 2 vectors:
+
+- **tenors**: the tenor in years / year fractions
+- **adjustment**: the adjustment in bps for each corresponding tenor
+- **curveId**: which base curve should be modified (USD:LIBOR, ...)
+
+The vectors defining the curve transform can be sparse, with just a few points, with the intermediate points interpolated.
+
+Prior to running the scenario script, the runtime environment for the scenario code has done the following:
+
+- the above variables are visible to the code
+- created a derived market for this scenario
+- the scenario **IMarket** instance is made available as variable **market**
+
+A low level version of the code that just modifies the specific curve (ignoring related curves) might look like:
+```Kotlin
+// get curve object associated with the curve ID
+val curve = market.getIRCurve (curveId, localize = true)
+
+// adjust transform knot points to include t = 0 and duplicate end point to flatten extrapolation
+val xknot = (if (tenors[0] > 0) 
+        append (prepend(0.0, tenors), 1000.0)
+    else
+        append (tenors, 1000.0))
+val yknot = (if (tenors[0] > 0) 
+        append (prepend(0.0, adjustments), adjustments.last)
+    else
+        append (tenors, adjustments.last))
+
+// create function to be added to zero rates across curve (could decide to do this in forward space instead)
+val offsetcurve = new CubicInterp1D (xknot, yknot.map { y -> y * 1e-4 })
+
+// create new curve with adjustments
+val newcurve = curve.transform { tenor, zero -> zero + offsetcurve.f (tenor) }
+
+// swap out original curve in market with new
+market.setIRCurve (newcurve)
+
+```
