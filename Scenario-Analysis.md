@@ -14,7 +14,19 @@ Here is an outline of goals:
      * matrix variables
      * "enum" selectors
 
-## Achieving Flexibility
+## The UI
+The scenario analysis component of the UI could potentially open as a dashboard, listing scenarios, and potentially with the most recent batch-calculated view on each scenario.  Have not thought in depth about this yet, looking for ideas.
+
+Each scenario listed can be opened to:
+
+- examine results in more detail
+- adjust parameters and run
+- view or edit script-based implementation
+
+From the menu or link it will also be possible to create new scenarios from scratch.  See the next section for more detail on how this is done.
+
+
+## Creating Scenarios
 In order to provide flexibility we allow our clients to use a scripting language to define new scenarios where one of the existing parameterized scenarios would be insufficient.  Alternatively, we can provide them with new scenario code as per support or consulting. 
 
 Defining a new scenario involves:
