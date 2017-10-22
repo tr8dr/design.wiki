@@ -81,7 +81,7 @@ val newcurve = curve.transform (
     inlace = false)
 
 // swap out original curve in scenario market with new
-market.setIRCurve (newcurve)
+market.set (newcurve) // or can use: market.set (mktid, newcurve)
 ```
 The code above can be simplified by making use of other API functions, and re-expressed as follows:
 ```Kotlin
@@ -91,7 +91,6 @@ val curve = market.getIRCurve (mktid)
 val newcurve = curve.transformWithOffset (
     tenors, adjustments, style = ReturnStyle.BPs, interp = Interpolate.Cubic)
 
-market.setIRCurve (newcurve)
+market.set (newcurve)
 ```
 We might want to take this further and determine the impact on treasuries (or vice versa more likely).  However, given that the treasury curve is often expressed as spreads to the swap curve, the above transformation of the USD:LIBOR curve, for example, would propagate automatically to the treasury yield curve.
-
