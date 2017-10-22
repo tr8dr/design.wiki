@@ -6,9 +6,9 @@ Here is an outline of goals:
 1. Ability to express arbitrarily complex / sophisticated scenarios, but with simple presentation
    - most clients will want a few variables / settings, regardless of how complex the "under the covers" implementation is
 2. Flexibility to add new scenarios outside of the software code base
-   - this implies the use of a scripting language with access to our APIs
-3. Automatically Generated Scenario Configuration Panes
-   - automatically generated configuration UI based on scenario variables (sufficient for many scenarios)
+   - this implies the ability to script new scenarios
+3. Generation of scenario configuration UI
+   Automatically generate configuration UI based on scenario variables (sufficient for many scenarios)
      * scalar variables (with known range)
      * vector variables (of some given size and min/max)
      * matrix variables
