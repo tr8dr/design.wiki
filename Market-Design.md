@@ -117,6 +117,23 @@ Below is an outline as to how this design interacts with trades:
    - also can be used to determine which trades to recompute based on view that certain data has changed
 2. Each trade type implements ```Price (mkt: IMarket)```, reaching out to an ```IMarket``` to retrieve either raw data, derivative data, or calling fundamental pricing functions for curves, surfaces, etc.
 
+The market interface, in addition to providing fundamental read, write, and manipulation function, also provides a wealth of pricing functions.  
+
+A very low level approach to getting a forward rate would be:
+```Kotlin
+val curveId = new MktIRCurve("USD:LIBOR")
+val curve = market.get (curveId) as MktIRCurve
+
+val start = new FDate("2018-1-10")
+var end = asof.addTenor (Tenor.M1)
+
+val fwd = curve.forward (start, end, DayCount.ACT_360)
+```
+However, avoiding direct knowledge of the market objects can just call pricing functions on the API:
+```Kotlin
+market.IRForward ("USD:LIBOR", start, end, DayCount.ACT_360)
+```
+
 ## Market & Instruments
 The market IDs should also be a means to identify instrument definitions.  For example, will want to be able lookup how the SWAP:USD:LIBOR:1Y:6M:* is defined for curve building.  An instrument map should provide the attributes.  In this case, perhaps (ignore the XML, could just as well be json):
 
