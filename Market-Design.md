@@ -90,7 +90,7 @@ Each object has a unique ID, rendered as a string and with a corresponding guid.
 Each type of ID is associated with a class which can both create and parse an ID, providing more information to the consumer. Here is an example of the ID class for FX spot / forwards:
 
 ```Kotlin
-class MktFXId (id: String) : MktId {
+class MktFXId (pccy: String, qccy: String, tenor: Tenor = Tenor.SPOT, exch: String = "*") : MktId {
     ...
 
     // primary currency
