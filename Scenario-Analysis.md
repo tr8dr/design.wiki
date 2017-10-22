@@ -71,7 +71,7 @@ Prior to running the scenario script, the runtime environment for the scenario c
 A low level version of the code that just modifies the specific curve (ignoring related curves) might look like:
 ```Kotlin
 // get curve object associated with the curve ID
-var mktid = new MktIRCurveId (index)
+val mktid = new MktIRCurveId (index)
 val curve = market.get (mktid, localize = true) as MktIRCurve
 
 // adjust transform knot points to include t = 0 and duplicate end point to flatten extrapolation
