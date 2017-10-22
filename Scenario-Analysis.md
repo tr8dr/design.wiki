@@ -90,7 +90,7 @@ val offsetcurve = new CubicInterp1D (xknot, yknot.map { y -> y * 1e-4 })
 // create new curve with adjustments
 val newcurve = curve.transform (
     { tenor, zero -> zero + offsetcurve.f (tenor) },
-    inlace = false)
+    inplace = false)
 
 // swap out original curve in scenario market with new
 market.set (newcurve) // or can use: market.set (mktid, newcurve)
