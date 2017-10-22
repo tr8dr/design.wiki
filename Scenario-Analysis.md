@@ -59,8 +59,8 @@ Prior to running the scenario script, the runtime environment for the scenario c
 A low level version of the code that just modifies the specific curve (ignoring related curves) might look like:
 ```Kotlin
 // get curve object associated with the curve ID
-var mktid = new MktIRCurve (index)
-val curve = market.getIRCurve (mktid, localize = true)
+var mktid = new MktIRCurveId (index)
+val curve = market.get (mktid, localize = true) as MktIRCurve
 
 // adjust transform knot points to include t = 0 and duplicate end point to flatten extrapolation
 val xknot = (if (tenors[0] > 0) 
@@ -86,7 +86,7 @@ market.set (newcurve) // or can use: market.set (mktid, newcurve)
 The code above can be simplified by making use of other API functions, and re-expressed as follows:
 ```Kotlin
 var mktid = new MktIRCurve (index)
-val curve = market.getIRCurve (mktid)
+val curve = market.get (mktid, localize = true) as MktIRCurve
 
 val newcurve = curve.transformWithOffset (
     tenors, adjustments, style = ReturnStyle.BPs, interp = Interpolate.Cubic)
