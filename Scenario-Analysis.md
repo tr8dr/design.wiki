@@ -77,7 +77,12 @@ val offsetcurve = new CubicInterp1D (xknot, yknot.map { y -> y * 1e-4 })
 // create new curve with adjustments
 val newcurve = curve.transform { tenor, zero -> zero + offsetcurve.f (tenor) }
 
-// swap out original curve in market with new
+// swap out original curve in scenario market with new
 market.setIRCurve (newcurve)
 
+```Kotlin
+val curve = market.getIRCurve (curveId)
+val newcurve = curve.addOffsetCurve (tenors, adjustments, style = ReturnStyle.BPs, interp = Interpolate.Cubic)
+
+market.setIRCurve (newcurve)
 ```
