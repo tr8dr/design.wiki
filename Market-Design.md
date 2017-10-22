@@ -123,7 +123,7 @@ The market interface, in addition to providing fundamental read, write, and mani
 
 A very low level approach to getting a forward rate would be:
 ```Kotlin
-val curveId = new MktIRCurve("USD:LIBOR")
+val curveId = new MktIRCurveId("USD:LIBOR")
 val curve = market.get (curveId) as MktIRCurve
 
 val start = new FDate("2018-1-10")
