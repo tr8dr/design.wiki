@@ -3,8 +3,9 @@ We want to provide a simple scenario analysis interface for clients.  At the sam
 
 Here is an outline of goals:
 
-1. Ability to express arbitrarily complex / sophisticated scenarios, but with simple presentation
-   - most clients will want a few variables / settings, regardless of how complex the "under the covers" implementation is
+1. **Simple presentation**, but with sophistication that can be unlocked by clients 
+   - high level view of a scenario based on parameters
+   - low level provides view and edit of analytic code defining the scenario
 2. **Ability to add new scenarios from within UI**
    - this implies the ability to script new scenarios
    - can start with a number of JVM language options, but also will want to be able to use commonly used statistical software to describe scenarios, such as R
