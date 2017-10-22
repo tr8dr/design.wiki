@@ -5,10 +5,10 @@ Here is an outline of goals:
 
 1. Ability to express arbitrarily complex / sophisticated scenarios, but with simple presentation
    - most clients will want a few variables / settings, regardless of how complex the "under the covers" implementation is
-2. Flexibility to add new scenarios outside of the software code base
+2. **Ability to add new scenarios from within UI**
    - this implies the ability to script new scenarios
-3. Generation of scenario configuration UI
-   Automatically generate configuration UI based on scenario variables (sufficient for many scenarios)
+   - can start with a number of JVM language options, but also will want to be able to use commonly used statistical software to describe scenarios, such as R
+3. **Generation of scenario configuration UI**: Automatically generate configuration UI based on scenario variables (sufficient for many scenarios)
      * scalar variables (with known range)
      * vector variables (of some given size and min/max)
      * matrix variables
