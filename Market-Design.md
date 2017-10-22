@@ -127,7 +127,7 @@ val curveId = new MktIRCurve("USD:LIBOR")
 val curve = market.get (curveId) as MktIRCurve
 
 val start = new FDate("2018-1-10")
-var end = asof.addTenor (Tenor.M1)
+var end = asof.addTenor (Tenor.M1, DateRoll.ModifiedFollowing)
 
 val fwd = curve.forward (start, end, DayCount.ACT_360)
 ```
