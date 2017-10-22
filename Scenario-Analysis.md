@@ -98,4 +98,4 @@ We might want to take this further and apply some variant of the transform on tr
 # Discussion
 More advanced scenarios might take a perturbation of a security or curve (an impulse) and adjust other securities that have a covariant relationship with the source of the impulse.   This gets rather tricky as the correlations in the derivatives market are normally measured on daily returns, however many of these scenarios would represent significant moves that played out over a period.  The other concern is that daily correlations on, say returns, may be rather small between two securities, but for longer time horizons, there is a stronger covariance.
 
-It is possible that we may need to independently measure long-run correlations or alternatively a error-correction model (more or less an impulse-response model with lags).   
+It is possible that we may need to independently measure long-run correlations or alternatively a error-correction model (more or less an impulse-response model with lags).  An error correction model (like VECM) may be attractive, though presents stability issues for series that are not stationary at the I(1) level.
