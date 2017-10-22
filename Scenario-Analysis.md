@@ -14,7 +14,7 @@ Here is an outline of goals:
      * matrix variables
      * "enum" selectors
 
-# Achieving Flexibility
+## Achieving Flexibility
 In order to provide flexibility we allow our clients to use a scripting language to define new scenarios where one of the existing parameterized scenarios would be insufficient.  Alternatively, we can provide them with new scenario code as per support or consulting. 
 
 Defining a new scenario involves:
@@ -93,4 +93,9 @@ val newcurve = curve.transformWithOffset (
 
 market.set (newcurve)
 ```
-We might want to take this further and determine the impact on treasuries (or vice versa more likely).  However, given that the treasury curve is often expressed as spreads to the swap curve, the above transformation of the USD:LIBOR curve, for example, would propagate automatically to the treasury yield curve.
+We might want to take this further and apply some variant of the transform on treasuries.  However, given that the treasury curve is often expressed as spreads to the swap curve, the above transformation of the USD:LIBOR curve, for example, would propagate automatically to the treasury yield curve.
+
+# Discussion
+More advanced scenarios might take a perturbation of a security or curve (an impulse) and adjust other securities that have a covariant relationship with the source of the impulse.   This gets rather tricky as the correlations in the derivatives market are normally measured on daily returns, however many of these scenarios would represent significant moves that played out over a period.  The other concern is that daily correlations on, say returns, may be rather small between two securities, but for longer time horizons, there is a stronger covariance.
+
+It is possible that we may need to independently measure long-run correlations or alternatively a error-correction model (more or less an impulse-response model with lags).   
