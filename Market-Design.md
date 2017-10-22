@@ -60,13 +60,13 @@ class MktSwapCurve: MktObject {
     override val dependencies : MktIdList =
         get() = ...
 
-    // refresh object given change in dependencies (called by market infrastructure)
+    // refresh object given change in dependencies (called by market infrastructure lazily)
     override fun refresh() { 
         ... 
     }
 
-    // data specific update
-    fun update (...) {
+    // data specific update / write
+    fun write (...) {
         ...
     }
 
