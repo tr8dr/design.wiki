@@ -22,16 +22,16 @@ This document describes the design of a market architecture that won out above a
 An instance of a "market" is just a cache of uniquely named
 self-organizing objects.  By self-organizing mean that objects are
 posited into the cache but are not explicitly linked to other objects,
-this is much more efficient[1] in terms of both computation, coding
-overhead [2], and easier to prove correct.  A dependency graph is
+this is much more efficient **[1]** in terms of both computation, coding
+overhead **[2]**, and easier to prove correct.  A dependency graph is
 determined on the fly, with lazy evaluation, where the dependency tree
 is just partially rendered for market data that is requested.
 
 [[/images/mkt/mkt-arch.png]]
 
-[1] As the individual market quotes that make up a curve or vol surface are updated with fairly high frequency, whereas a total portfolio revaluation would tend to be done at lower frequency, lazy upstream evaluation of derivative structures (curves, surfaces, etc) given a change in underlying dependencies is a much more efficient approach.  The market architecture only refreshes derivative objects on demand, where a client of the API asks for a derivative object.   This reduces the computation load by perhaps 100x.
+**[1]** As the individual market quotes that make up a curve or vol surface are updated with fairly high frequency, whereas a total portfolio revaluation would tend to be done at lower frequency, lazy upstream evaluation of derivative structures (curves, surfaces, etc) given a change in underlying dependencies is a much more efficient approach.  The market architecture only refreshes derivative objects on demand, where a client of the API asks for a derivative object.   This reduces the computation load by perhaps 100x.
 
-[2] Many alternative market architectures require explicit management of dependency calculation.  For example, if one changed a quote in calypso, would then explicitly need to recalculate a curve depending on the given quote.  This obligation might go up to several levels of upstream dependencies.  This reactive approach is also problematic as since market data streams serially, one needs to capture multiple quotes and decide on a consistent market snapshot before recomputing upstream dependencies. 
+**[2]** Many alternative market architectures require explicit management of dependency calculation.  For example, if one changed a quote in calypso, would then explicitly need to recalculate a curve depending on the given quote.  This obligation might go up to several levels of upstream dependencies.  This reactive approach is also problematic as since market data streams serially, one needs to capture multiple quotes and decide on a consistent market snapshot before recomputing upstream dependencies. 
 
 Scenarios are expressed as derived markets, with virtual market data
 (objects) linking back to a parent or chain of parent markets, with
