@@ -1,5 +1,5 @@
 # Introduction
-This document describes the design of a market interface as first implemented at Lehman Brothers and later extended in sojourn at other firms.  The goals of the design are as follows:
+This document describes the design of a market architecture that won out above a number of competing designs at Lehman Brothers and went through many refinements at other firms.  The goals of the design are as follows:
 
 1. **Easily distributable**
    - self-organizing data
