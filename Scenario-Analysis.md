@@ -98,7 +98,7 @@ market.set (newcurve) // or can use: market.set (mktid, newcurve)
 ```
 The code above can be simplified by making use of other API functions, and re-expressed as follows:
 ```Kotlin
-var mktid = new MktIRCurve (index)
+var mktid = new MktIRCurveId (index)
 val curve = market.get (mktid, localize = true) as MktIRCurve
 
 val newcurve = curve.transformWithOffset (
