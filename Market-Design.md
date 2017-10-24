@@ -33,6 +33,7 @@ is just partially rendered for market data that is requested.
 
 **[2]** Many alternative market architectures require explicit management of dependency calculation.  For example, if one changed a quote in calypso, would then explicitly need to recalculate a curve depending on the given quote.  This obligation might go up to several levels of upstream dependencies.  This reactive approach is also problematic as since market data streams serially, one needs to capture multiple quotes and decide on a consistent market snapshot before recomputing upstream dependencies. 
 
+## Scenarios
 Scenarios are expressed as derived markets, with virtual market data
 (objects) linking back to a parent or chain of parent markets, with
 the exception of data that needs to be perturbed in the scenario.  A
@@ -45,6 +46,7 @@ parent for thousands of other objects.
 
 [[/images/mkt/scenario-arch.png]]
 
+## Real-time & Timeseries 
 The market has highly efficient data structures related to realtime collection and sampling of timeseries.  Some strategies or indicators may require some number of samples of historical data, whether by second, minute, day, etc, all of which may originate from a non-uniform event source (i.e. market ticks occur on non-uniform intervals). 
 
 In addition components of a trading system may wish to subscribe to uniform events (as opposed to non-uniform market ticks), hence the market interface allows a variety of ways to subscribe or access events or time series data.
