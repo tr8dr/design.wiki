@@ -12,5 +12,7 @@ In the context of splines, LS has:
 5. eventual call to MultiSegmentSequenceBuilder::CreateCalibratedStretchEstimator
    - appears to take the times and zeros? and applies smoothing, though yet to determine where / how
    - org.drip.spline.grid.Span appears to be a spline (with multiple segments), can see its use in: DiscountFactorDiscountCurve
+6. Creation of spline on points:
+   - MultiSegmentSequenceBuilder::CreateCalibratedStretchEstimator -> MultiSegmentSequence
 
 
