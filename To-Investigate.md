@@ -14,5 +14,6 @@ In the context of splines, LS has:
    - org.drip.spline.grid.Span appears to be a spline (with multiple segments), can see its use in: DiscountFactorDiscountCurve
 6. Creation of spline on points:
    - MultiSegmentSequenceBuilder::CreateCalibratedStretchEstimator -> MultiSegmentSequence
+   - calls CreateCalibratedStretchEstimator
 
 
